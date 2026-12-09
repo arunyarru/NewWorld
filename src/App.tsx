@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
-import { ArrowRight, Heart, Music2, RotateCcw, X } from 'lucide-react'
+import { ArrowRight, BookOpen, Heart, Music2, RotateCcw, X } from 'lucide-react'
 import { content } from './content'
 
 const sections = ['Owl Post', 'Birthday', 'Her Magic', 'Letters', 'Our Story', 'Birthday Wish']
@@ -52,7 +52,7 @@ export default function App() {
   return <MotionConfig reducedMotion="user"><main className="universe">
     <div className="sky" aria-hidden="true">{stars.map((s,i)=><i key={i} className="speck" style={{left:s.left,top:s.top,animationDelay:s.delay,width:s.size,height:s.size}} />)}<div className="nebula nebula-one"/><div className="nebula nebula-two"/></div>
     <header className="topbar">
-      <button className="brand" onClick={replay} aria-label="Replay the birthday card"><span className="brand-mark"><Heart size={14} fill="currentColor"/></span><span>Birthday Owl Post</span></button>
+      <button className="brand" onClick={replay} aria-label="Replay the birthday card"><span className="brand-mark"><BookOpen size={16}/></span><span>Birthday Owl Post</span></button>
       <div className="top-actions"><span className="journey-label">{sections[screen]} <span className="journey-count">{String(screen + 1).padStart(2,'0')} / 06</span></span><button className={`icon-button ${music?'is-on':''}`} aria-label={music?'Turn music off':'Turn music on'} title={music?'Music on':'Music off'} onClick={()=>setMusic(!music)}><Music2 size={17}/><span className="music-state">{music?'ON':'OFF'}</span></button></div>
     </header>
     <Progress screen={screen} unlocked={unlocked} go={go}/>
@@ -75,10 +75,11 @@ function Eyebrow({children}:{children:React.ReactNode}) {return <div className="
 function Button({children,onClick,secondary=false}:{children:React.ReactNode,onClick:()=>void,secondary?:boolean}) {return <button className={`cta ${secondary?'secondary':''}`} onClick={onClick}>{children}<ArrowRight size={16}/></button>}
 
 function Envelope({opened,onOpen,onEnter}:{opened:boolean,onOpen:()=>void,onEnter:()=>void}) {return <div className="hero envelope-hero">
-  <Eyebrow>lumos · owl post priority delivery</Eyebrow><h1 className="hero-title">A birthday letter<br/><em>for {content.recipient}, turning {content.age}.</em></h1><p className="hero-copy">The birthday council has an important announcement.<br/><span>Your very own bit of birthday magic is waiting.</span></p>
-  <div className="envelope-wrap">
-    <button className={`envelope ${opened?'opened':''}`} onClick={opened?onEnter:onOpen} aria-label={opened?'Enter your universe':'Open the secret envelope'}>
-      <div className="letter-paper"><span className="letter-script">For Hastee, with magic</span><Heart size={16} fill="currentColor"/></div><div className="envelope-back"/><div className="envelope-front"/><div className="envelope-flap"/><div className="wax-seal"><Heart size={19} fill="currentColor"/></div>
+  <Eyebrow>an enchanted birthday edition</Eyebrow><h1 className="hero-title">A storybook made<br/><em>especially for Hastee.</em></h1><p className="hero-copy">Some birthdays deserve more than a message.<br/><span>Your next chapter is waiting inside.</span></p>
+  <div className="book-wrap">
+    <button className={`birthday-book ${opened?'opened':''}`} onClick={opened?onEnter:onOpen} aria-label={opened?'Enter Hastee’s birthday story':'Open Hastee’s birthday storybook'}>
+      <span className="book-pages page-back"/><span className="book-pages page-front"/>
+      <span className="book-cover"><span className="cover-topline">A little book of birthday magic</span><span className="cover-sigil">✦</span><span className="cover-age">XIX</span><span className="cover-title">The marvelous<br/>mischief of Hastee</span><span className="cover-rule"/><span className="cover-byline">An honorary sister edition</span></span>
     </button>
   </div>
   <AnimatePresence>{opened?<motion.div className="reveal-note" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}}><p className="reveal-title">Happy 19th, Hastee—my honorary little sister!</p><Button onClick={onEnter}>Open your birthday magic</Button></motion.div>:<p className="hint"><span className="hint-line"/> tap to open <span className="hint-line"/></p>}</AnimatePresence>
