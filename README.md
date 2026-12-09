@@ -1,18 +1,18 @@
-# A Little Universe — Just for You
+# Birthday Owl Post — Happy 19th
 
-A responsive, single page romantic gift experience built with React, TypeScript, Vite, Framer Motion, and Lucide React.
+A responsive, single page 19th birthday greeting for Hastee, Arun’s honorary little sister, built with React, TypeScript, Vite, Framer Motion, and Lucide React. Its enchanted-library and wizard-school atmosphere nods to her love of Harry Potter through original CSS art and copy.
 
 ## Personalize it
 
-Open [`src/content.ts`](./src/content.ts). It is the only file you need to edit for the recipient and sender names, introductory copy, reasons, letters, memories, dates, photos, and final message. The sender is already set to Arun.
+Open [`src/content.ts`](./src/content.ts). It is the only file you need to edit for the sender, recipient name, birthday age, introductory copy, reasons, letters, story moments, photos, and final wish. The sender is Arun, the recipient is Hastee, and the birthday is set to 19.
 
-- Change `recipient: 'you'` to her name if you want the experience to address her directly. Change `sender: 'Arun'` for a different sign-off.
+- Change the recipient name or age if you want to personalize those details further. Change `sender: 'Arun'` for a different sign-off.
 - Rewrite the reason and letter text with your own details.
 - Personalize the sample memory titles, dates, and descriptions whenever you like.
 - To add a memory photo, set its `image` field to a local path such as `/photos/our-day.jpg`, then put the image in `public/photos/our-day.jpg`. Leave it as an empty string to show the designed fallback.
 - The background music toggle is off by default. It plays a quiet synthesized ambient chord and needs no audio file.
 
-The experience saves the furthest unlocked section in browser local storage. Use **Replay our universe** or the top-left title to restart and clear saved progress.
+The experience saves the furthest unlocked section in browser local storage. Use **Replay your birthday magic** or the top-left title to restart and clear saved progress.
 
 ## Run locally or in Replit
 
