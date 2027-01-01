@@ -1,9 +1,9 @@
 // New Year card copy. Edit this one file to personalize the message and wishes.
 export const content = {
   sender: 'Arun',
-  recipient: 'Hastee',
+  recipient: 'Visalakshi',
   year: 2027,
-  intro: 'Hey Hastee. I know 2026 asked a lot of you. You don’t have to turn it into a lesson or have everything figured out tonight. You made it here, and I’m really glad you did. Let’s take the new year one small, good moment at a time.',
+  intro: 'Hey Visalakshi. I know 2026 asked a lot of you. You don’t have to turn it into a lesson or have everything figured out tonight. You made it here, and I’m really glad you did. Let’s take the new year one small, good moment at a time.',
   wishes: [
     { title: 'A softer morning', text: 'More days that begin gently, with nowhere you have to rush off to.' },
     { title: 'People who get you', text: 'The kind of company where you can show up exactly as you are.' },
@@ -27,7 +27,7 @@ export const content = {
     { title: 'Still right here', date: 'Today', text: 'New calendar, same friend. I’m glad we found each other in this very enormous internet.', image: '' },
     { title: 'The next little thing', date: 'Somewhere in 2027', text: 'We don’t need a giant plan. I’m looking forward to the next funny thing we get to share.', image: '' },
   ],
-  finalMessage: 'Happy New Year, Hastee. You made it through a year that was not always gentle, and I hope you give yourself credit for that. May 2027 bring you more breathing room, more people who make you feel safe, more ridiculous laughs, and little moments that remind you life can still surprise you in lovely ways. I’m in your corner, always.',
+  finalMessage: 'Happy New Year, Visalakshi. You made it through a year that was not always gentle, and I hope you give yourself credit for that. May 2027 bring you more breathing room, more people who make you feel safe, more ridiculous laughs, and little moments that remind you life can still surprise you in lovely ways. I’m in your corner, always.',
   finalLine: 'Here’s to a little more light, a little more laughter, and a year that feels kinder.',
   closing: 'Your friend, always cheering for you,',
 }

@@ -63,7 +63,7 @@ export default function App() {
       <div className="winter-ridge ridge-back"/><div className="winter-ridge ridge-front"/>
     </div>
     <header className="new-year-topbar">
-      <button className="wordmark" onClick={replay} aria-label="Restart the New Year card"><span className="wordmark-mark">✳</span><span>Hastee’s little New Year</span></button>
+      <button className="wordmark" onClick={replay} aria-label="Restart the New Year card"><span className="wordmark-mark">✳</span><span>{content.recipient}’s little New Year</span></button>
       <div className="topbar-tools"><span className="chapter-label">{chapters[chapter]}<small>{String(chapter + 1).padStart(2, '0')} / 06</small></span><button className={`music-toggle ${music ? 'playing' : ''}`} onClick={() => setMusic(!music)} aria-label={music ? 'Turn ambient music off' : 'Turn ambient music on'}><Music2 size={16}/><span>{music ? 'SOUND ON' : 'SOUND OFF'}</span></button></div>
     </header>
     <Progress chapter={chapter} unlocked={unlocked} go={go}/>
@@ -77,7 +77,7 @@ export default function App() {
         {chapter === 5 && <Finale revealed={revealed} setRevealed={setRevealed} replay={replay}/>}
       </motion.section>
     </AnimatePresence>
-    <footer className="new-year-footer"><span>from your friend, Arun</span><span>✧</span><span>for Hastee, always in your corner</span></footer>
+    <footer className="new-year-footer"><span>from your friend, {content.sender}</span><span>✧</span><span>for {content.recipient}, always in your corner</span></footer>
   </main></MotionConfig>
 }
 
@@ -91,10 +91,10 @@ function Cover({ opened, onOpen, onNext }: { opened: boolean; onOpen: () => void
   return <div className="cover-page">
     <Ornament>POSTMARKED AT MIDNIGHT</Ornament>
     <h1>A little light<br/><em>for the year ahead.</em></h1>
-    <p className="cover-intro">A New Year note for Hastee, from the friend who’s glad you’re here.</p>
+    <p className="cover-intro">A New Year note for {content.recipient}, from the friend who’s glad you’re here.</p>
     <button className={`postcard ${opened ? 'unfolded' : ''}`} onClick={opened ? onNext : onOpen} aria-label={opened ? 'Continue into the New Year card' : 'Open the New Year postcard'}>
       <span className="postcard-back"><span>{content.year}</span><i>✳</i><small>one page at a time</small></span>
-      <span className="postcard-face"><span className="postcard-stamp">A<br/>NEW<br/>YEAR</span><span className="postcard-stars">✧　✦　✧</span><span className="postcard-title">For Hastee</span><span className="postcard-subtitle">a small wish for softer days</span><span className="postcard-seal">✳</span></span>
+      <span className="postcard-face"><span className="postcard-stamp">A<br/>NEW<br/>YEAR</span><span className="postcard-stars">✧　✦　✧</span><span className="postcard-title">For {content.recipient}</span><span className="postcard-subtitle">a small wish for softer days</span><span className="postcard-seal">✳</span></span>
     </button>
     <AnimatePresence mode="wait">{opened ? <motion.div className="cover-unsealed" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}><p>Nothing to prove tonight. Just turn the page.</p><NextButton onClick={onNext}>Open your New Year note</NextButton></motion.div> : <p className="tap-hint"><span/>tap to open<span/></p>}</AnimatePresence>
   </div>
@@ -145,6 +145,6 @@ function Friendship({ selected, setSelected, onNext }: { selected: number | null
 function Finale({ revealed, setRevealed, replay }: { revealed: boolean; setRevealed: (value: boolean) => void; replay: () => void }) {
   return <section className="final-page">
     <Ornament>WHEN THE CLOCK TURNS</Ornament>
-    <AnimatePresence mode="wait">{!revealed ? <motion.div className="final-before" key="before" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -10 }}><div className="new-year-orb"><span>✳</span></div><h2>One last little wish<br/><em>for you, Hastee.</em></h2><p className="page-subtitle">Ready to let the new year in?</p><button className="reveal-button" onClick={() => setRevealed(true)}>Open {content.year} <span>✦</span></button></motion.div> : <motion.div className="final-after" key="after" initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7 }}><div className="new-year-orb celebrating"><span>{content.year}</span><i>✦</i><i>✧</i></div><p className="final-message">{content.finalMessage}</p><p className="final-line">“{content.finalLine}”</p><div className="final-flourish"><span/>✳<span/></div><p className="final-signoff">{content.closing}</p><p className="final-sender">{content.sender}</p><button className="replay-link" onClick={replay}><RotateCcw size={14}/> Read it again</button></motion.div>}</AnimatePresence>
+    <AnimatePresence mode="wait">{!revealed ? <motion.div className="final-before" key="before" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -10 }}><div className="new-year-orb"><span>✳</span></div><h2>One last little wish<br/><em>for you, {content.recipient}.</em></h2><p className="page-subtitle">Ready to let the new year in?</p><button className="reveal-button" onClick={() => setRevealed(true)}>Open {content.year} <span>✦</span></button></motion.div> : <motion.div className="final-after" key="after" initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7 }}><div className="new-year-orb celebrating"><span>{content.year}</span><i>✦</i><i>✧</i></div><p className="final-message">{content.finalMessage}</p><p className="final-line">“{content.finalLine}”</p><div className="final-flourish"><span/>✳<span/></div><p className="final-signoff">{content.closing}</p><p className="final-sender">{content.sender}</p><button className="replay-link" onClick={replay}><RotateCcw size={14}/> Read it again</button></motion.div>}</AnimatePresence>
   </section>
 }
