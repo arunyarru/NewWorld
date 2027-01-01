@@ -1,14 +1,13 @@
-# Birthday Owl Post — Happy 19th
+# A Little Light for 2027
 
-A responsive, single page 19th birthday greeting for Hastee, Arun’s honorary little sister, built with React, TypeScript, Vite, Framer Motion, and Lucide React. Its enchanted-library and wizard-school atmosphere nods to her love of Harry Potter through original CSS art and copy.
+A responsive, mobile-first New Year greeting for Hastee, built with React, TypeScript, Vite, Framer Motion, and Lucide React. It offers a soft landing after a tough 2026, small wishes for the year ahead, notes from Arun, and a friendship timeline.
 
 ## Personalize it
 
-Open [`src/content.ts`](./src/content.ts). It is the only file you need to edit for the sender, recipient name, birthday age, introductory copy, reasons, letters, story moments, photos, and final wish. The sender is Arun, the recipient is Hastee, and the birthday is set to 19.
+Open [`src/content.ts`](./src/content.ts). It is the only file you need to edit for the sender and recipient names, year, introductory message, wishes, notes, friendship moments, photos, and final greeting. The sender is Arun, the recipient is Hastee, and the year is set to 2027.
 
-- Change the recipient name or age if you want to personalize those details further. Change `sender: 'Arun'` for a different sign-off.
-- Rewrite the reason and letter text with your own details.
-- Personalize the sample memory titles, dates, and descriptions whenever you like.
+- Change `recipient`, `sender`, and `year` to personalize the card.
+- Rewrite the wishes, notes, and friendship moments with your own details.
 - To add a memory photo, set its `image` field to a local path such as `/photos/our-day.jpg`, then put the image in `public/photos/our-day.jpg`. Leave it as an empty string to show the designed fallback.
 - The background music toggle is off by default. It plays a quiet synthesized ambient chord and needs no audio file.
 
