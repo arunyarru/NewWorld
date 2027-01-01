@@ -1,13 +1,13 @@
 # A Little Light for 2027
 
-A responsive, mobile-first New Year greeting for Visalakshi, built with React, TypeScript, Vite, Framer Motion, and Lucide React. It offers a soft landing after a tough 2026, small wishes for the year ahead, notes from Arun, and a friendship timeline.
+A responsive, mobile-first New Year greeting for Visalakshi, built with React, TypeScript, Vite, Framer Motion, and Lucide React. It has a snowy animal playground, short wishes for 2027, and lively celebration animations.
 
 ## Personalize it
 
-Open [`src/content.ts`](./src/content.ts). It is the only file you need to edit for the sender and recipient names, year, introductory message, wishes, notes, friendship moments, photos, and final greeting. The sender is Arun, the recipient is Visalakshi, and the year is set to 2027.
+Open [`src/content.ts`](./src/content.ts). It is the only file you need to edit for the sender and recipient names, year, introductory message, wishes, and final greeting. The sender is Arun, the recipient is Visalakshi, and the year is set to 2027.
 
 - Change `recipient`, `sender`, and `year` to personalize the card.
-- Rewrite the wishes, notes, and friendship moments with your own details.
+- Rewrite the wishes and final greeting with your own details.
 - To add a memory photo, set its `image` field to a local path such as `/photos/our-day.jpg`, then put the image in `public/photos/our-day.jpg`. Leave it as an empty string to show the designed fallback.
 - The background music toggle is off by default. It plays a quiet synthesized ambient chord and needs no audio file.
 
