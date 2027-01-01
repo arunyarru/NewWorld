@@ -2,19 +2,13 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { ArrowDown, Heart, Music2, RotateCcw, Sparkles } from 'lucide-react'
 import { content } from './content'
+import { PolarBear } from './PolarBear'
 
 const snowfall = Array.from({ length: 54 }, (_, i) => ({
   left: `${(i * 43 + 5) % 100}%`, delay: `${-(i % 17) * .92}s`, duration: `${10 + (i % 7) * 1.8}s`, size: `${2 + (i % 3)}px`, drift: `${((i * 23) % 82) - 41}px`,
 }))
-const animals = [
-  { name: 'Pip the panda', face: '🐼', line: 'Official snack inspector.', color: 'panda' },
-  { name: 'Miso the cat', face: '🐱', line: 'Here to sit on your worries.', color: 'cat' },
-  { name: 'Bean the fox', face: '🦊', line: 'Expert in tiny adventures.', color: 'fox' },
-  { name: 'Mochi the bunny', face: '🐰', line: 'Bringing one soft little hop.', color: 'bunny' },
-]
-
 export default function App() {
-  const [animal, setAnimal] = useState<number | null>(null)
+  const [bearHug, setBearHug] = useState(false)
   const [wish, setWish] = useState<number | null>(null)
   const [revealed, setRevealed] = useState(false)
   const [music, setMusic] = useState(false)
@@ -27,7 +21,7 @@ export default function App() {
     const tones = [174.61, 261.63, 349.23].map((frequency, index) => { const osc = audio.createOscillator(); const gain = audio.createGain(); osc.type = 'sine'; osc.frequency.value = frequency; gain.gain.value = index === 0 ? .52 : .14; osc.connect(gain); gain.connect(master); osc.start(); return osc })
     return () => { tones.forEach(tone => tone.stop()); void audio.close() }
   }, [music])
-  const restart = () => { setAnimal(null); setWish(null); setRevealed(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+  const restart = () => { setBearHug(false); setWish(null); setRevealed(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   const toWishes = () => document.getElementById('wishes')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
   return <MotionConfig reducedMotion="user"><main className={`new-year-app ${revealed ? 'is-celebrating' : ''}`}>
@@ -43,20 +37,22 @@ export default function App() {
         <p className="hero-description">May 2027 bring you more good days,<br/>more laughter, and lovely little surprises.</p>
       </motion.div>
 
-      <motion.div className="critter-playground" initial={{ opacity: 0, scale: .94, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: .12, duration: .7 }} aria-label="A snowy playground where four little animals play">
+      <motion.div className="critter-playground" initial={{ opacity: 0, scale: .94, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: .12, duration: .7 }} aria-label="A snowy playground with a playful polar bear">
         <div className="playground-sky"><div className="playground-moon"/><span className="play-star star-a">✦</span><span className="play-star star-b">✧</span><span className="play-star star-c">✦</span><span className="play-star star-d">✧</span></div>
         <div className="play-hill hill-one"/><div className="play-hill hill-two"/>
         <span className="play-ball">✹</span>
-        {animals.map((creature, index) => <motion.button key={creature.name} className={`play-animal ${creature.color} ${animal === index ? 'animal-picked' : ''}`} onClick={() => setAnimal(animal === index ? null : index)} aria-label={`Meet ${creature.name}`} whileTap={{ scale: 1.16, rotate: 0 }} animate={{ y: [0, index % 2 ? -5 : -8, 0], x: [0, index % 2 ? -3 : 3, 0], rotate: [index % 2 ? 2 : -2, index % 2 ? -2 : 2, index % 2 ? 2 : -2] }} transition={{ duration: 2.1 + index * .35, repeat: Infinity, ease: 'easeInOut', delay: index * -.4 }}>
-          <span className="animal-face">{creature.face}</span><span className="animal-name">{creature.name.split(' ')[0]}</span>
-        </motion.button>)}
-        <AnimatePresence>{animal !== null && <motion.div className="animal-bubble" key={animal} initial={{ opacity: 0, scale: .8, y: 5 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: .8 }}><strong>{animals[animal].name}</strong><span>{animals[animal].line}</span></motion.div>}</AnimatePresence>
-      <div className="playground-label"><span>VISALAKSHI’S HAPPY PLACE</span><span>tap a tiny pal</span></div>
+        <motion.button className={`polar-bear-button ${bearHug ? 'bear-hugging' : ''}`} onClick={() => setBearHug(!bearHug)} aria-label={bearHug ? 'Let the polar bear go back to playing' : 'Give the polar bear a little hug'} whileTap={{ scale: .94 }} animate={{ y: [0, -8, 0], rotate: [-2, 2, -2] }} transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}>
+          <PolarBear className="hero-bear" />
+          <span className="bear-name">{bearHug ? 'sending a bear hug' : 'the little snow guardian'}</span>
+        </motion.button>
+        {bearHug && <motion.span className="bear-heart" initial={{ opacity: 0, scale: .3, y: 9 }} animate={{ opacity: 1, scale: 1, y: -10 }} exit={{ opacity: 0 }}>♡</motion.span>}
+      <div className="playground-label"><span>A LITTLE SNOWY PLAYDATE</span><span>tap for a bear hug</span></div>
       </motion.div>
       <button className="scroll-nudge" onClick={toWishes}>A small note for you <ArrowDown size={15}/></button>
     </section>
 
     <section className="gentle-note paper-section">
+      <motion.div className="section-bear note-bear" aria-hidden="true" animate={{ y: [0, -5, 0], rotate: [-3, 2, -3] }} transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}><PolarBear /></motion.div>
       <div className="section-stamp"><span>JUST<br/>FOR<br/>YOU</span><i>✳</i></div>
       <div className="section-kicker">A LITTLE WISH FOR YOUR YEAR</div>
       <h2>May 2027 feel<br/><em>lighter and brighter.</em></h2>
@@ -66,6 +62,7 @@ export default function App() {
     </section>
 
     <section id="wishes" className="wish-section">
+      <motion.div className="section-bear wishes-bear" aria-hidden="true" animate={{ y: [0, -7, 0], rotate: [3, -3, 3] }} transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}><PolarBear /></motion.div>
       <div className="section-kicker light-kicker"><span>✦</span> LITTLE GOOD THINGS FOR 2027 <span>✦</span></div>
       <h2>May the year bring<br/><em>more room for good.</em></h2>
       <p className="section-lead">Tap any tiny lantern. Keep the wishes you need.</p>
@@ -73,6 +70,7 @@ export default function App() {
     </section>
 
     <section className="year-end-section">
+      <motion.div className="section-bear final-bear" aria-hidden="true" animate={{ y: [0, -8, 0], rotate: [-2, 2, -2] }} transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}><PolarBear /></motion.div>
       <div className="year-end-glow"><Sparkles size={24}/></div>
       <div className="final-fireworks" aria-hidden="true"><i className="firework firework-one"/><i className="firework firework-two"/><i className="firework firework-three"/></div>
       {!revealed ? <><div className="section-kicker light-kicker">A FINAL LITTLE WISH</div><h2>Let’s leave a light<br/><em>on for 2027.</em></h2><p className="section-lead">Press when you’re ready. Absolutely no countdown required.</p><button className="year-reveal" onClick={() => setRevealed(true)}>Send a little hope <Sparkles size={16}/></button></> : <motion.div className="year-revealed" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}><div className="celebration-burst" aria-hidden="true">{Array.from({ length: 32 }, (_, i) => { const angle = i * 11.25 * Math.PI / 180; return <i key={i} style={{ '--i': i, '--dx': `${Math.cos(angle) * 185}px`, '--dy': `${Math.sin(angle) * 155}px` } as React.CSSProperties}>✦</i> })}</div><div className="big-year">{content.year}</div><p className="final-message">{content.finalMessage}</p><p className="final-line">“{content.finalLine}”</p><p className="final-signoff">{content.closing}</p><p className="final-sender">{content.sender} <Heart size={16} fill="currentColor"/></p></motion.div>}
